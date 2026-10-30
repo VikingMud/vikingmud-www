@@ -662,7 +662,7 @@
         `<div class="prop-creator">creator: ${esc(prop.creator || '—')}</div>` +
         (setsHtml  ? `<div class="prop-rel"><span class="prop-rel-label">Sets when used</span><span class="prop-rel-list">${setsHtml}</span></div>` : '') +
         (setByHtml ? `<div class="prop-rel"><span class="prop-rel-label">Set by</span><span class="prop-rel-list">${setByHtml}</span></div>` : '') +
-        (window.devdashProptree?.hasRelations(prop.name)
+        (window.devdashProptree
           ? `<button class="pt-btn pt-showtree" type="button">⑂ Show in relation graph</button>` : '') +
         `<pre class="prop-desc">${esc(desc) || '<em>No description.</em>'}</pre>` +
         mudLinkHtml(PROPS_PREFIX + prop.name) +
