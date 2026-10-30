@@ -1591,3 +1591,59 @@ body.page-boards footer{flex-shrink:0;margin-top:0;padding:9px 0;border-top:1px 
 }
 .gazette-pre .glyph{animation:gold-glitter 20s linear infinite}
 .gem{color:#c0234a;animation:ruby-glitter 20s linear infinite}
+
+/* ── Property relation tree ──────────────────────────────────────────── */
+.pt-view{padding:16px 20px;white-space:normal}
+.pt-intro{font-family:var(--sans,inherit);font-size:12px;line-height:1.55;color:var(--ink-2);margin:0 0 12px;max-width:640px}
+.pt-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pt-filter{flex:1;min-width:140px;max-width:260px;padding:5px 9px;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--term-fg)}
+.pt-filter:focus{outline:none;border-color:var(--accent)}
+.pt-btn{padding:4px 10px;font:inherit;font-size:11px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer}
+.pt-btn:hover{border-color:var(--accent);color:var(--accent)}
+.pt-showtree{margin-top:12px}
+.pt-status{font-size:11px;color:var(--ink-3);margin-left:auto}
+.pt-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;color:var(--ink-3);margin-bottom:10px}
+.pt-type{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ink-3)}
+
+.pt-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex-shrink:0}
+.pt-dot[data-type="Objects"]{background:#d4b472}
+.pt-dot[data-type="Rooms"]{background:#6fa8dc}
+.pt-dot[data-type="Livings"]{background:#8fcf8f}
+.pt-dot[data-type="Monsters"]{background:#e07a6a}
+.pt-dot[data-type="Players"]{background:#b48ad8}
+.pt-dot[data-type="Wizards"]{background:#e0c050}
+
+.pt-detail{margin-bottom:10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;background:var(--bg-2);font-size:12px}
+.pt-hint{color:var(--ink-3)}
+.pt-detail-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.pt-detail-name{font-family:var(--mono);font-weight:700;font-size:14px;color:var(--term-fg)}
+.pt-detail-types{display:flex;gap:8px}
+.pt-open{margin-left:auto;padding:2px 8px;font:inherit;font-size:11px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--accent);cursor:pointer}
+.pt-open:hover{border-color:var(--accent)}
+.pt-detail-desc{color:var(--ink-2);margin-bottom:6px;line-height:1.5}
+
+.pg-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.pg-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink-2);cursor:pointer}
+.pg-chip:hover{border-color:var(--accent);color:var(--accent)}
+.pg-chip.pg-chip-on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pg-chip-n{font-size:10px;opacity:.7}
+.pg-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--bg-2);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pg-svg{display:block}
+.pg-edge{fill:none;stroke:var(--ink-3);stroke-width:1.1;opacity:.55}
+.pg-edge.pg-edge-on{stroke:var(--accent);stroke-width:1.6;opacity:1}
+.pg-edge.pg-dim{opacity:.08}
+.pg-arrow{fill:var(--ink-3)}
+.pg-node{cursor:pointer;outline:none}
+.pg-box{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.pg-node:hover .pg-box,.pg-node:focus-visible .pg-box{stroke:var(--accent)}
+.pg-text{font-family:var(--mono);font-size:12px;fill:var(--term-fg)}
+.pg-node.pg-match .pg-box{stroke:var(--accent-2);fill:color-mix(in oklab,var(--accent) 14%,var(--surface))}
+.pg-node.pg-sel .pg-box{fill:var(--accent);stroke:var(--accent)}
+.pg-node.pg-sel .pg-text{fill:var(--accent-ink)}
+.pg-node.pg-dim{opacity:.22}
+.pg-dot[data-type="Objects"]{fill:#d4b472}
+.pg-dot[data-type="Rooms"]{fill:#6fa8dc}
+.pg-dot[data-type="Livings"]{fill:#8fcf8f}
+.pg-dot[data-type="Monsters"]{fill:#e07a6a}
+.pg-dot[data-type="Players"]{fill:#b48ad8}
+.pg-dot[data-type="Wizards"]{fill:#e0c050}

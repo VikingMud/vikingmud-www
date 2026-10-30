@@ -662,6 +662,8 @@
         `<div class="prop-creator">creator: ${esc(prop.creator || '—')}</div>` +
         (setsHtml  ? `<div class="prop-rel"><span class="prop-rel-label">Sets when used</span><span class="prop-rel-list">${setsHtml}</span></div>` : '') +
         (setByHtml ? `<div class="prop-rel"><span class="prop-rel-label">Set by</span><span class="prop-rel-list">${setByHtml}</span></div>` : '') +
+        (window.devdashProptree?.hasRelations(prop.name)
+          ? `<button class="pt-btn pt-showtree" type="button">⑂ Show in relation graph</button>` : '') +
         `<pre class="prop-desc">${esc(desc) || '<em>No description.</em>'}</pre>` +
         mudLinkHtml(PROPS_PREFIX + prop.name) +
       `</div>`;
@@ -672,6 +674,9 @@
     viewerBody.querySelectorAll('.prop-ref[data-prop]').forEach(btn => {
       btn.addEventListener('click', () => loadProperty(propsMap[btn.dataset.prop]));
     });
+    viewerBody.querySelector('.pt-showtree')?.addEventListener('click', () => {
+      window.devdashProptree.show(prop.name);
+    });
     window.devdashObjects?.linkifyTypes(viewerBody);
   }
 
@@ -680,6 +685,12 @@
     // Route type index
     if (path.startsWith('type/')) {
       showTypeIndex(path.slice(5));
+      return;
+    }
+
+    // Route property relation tree
+    if (path === 'proptree' || path.startsWith('proptree/')) {
+      window.devdashProptree?.show(path.slice(9) || undefined);
       return;
     }
 
@@ -1088,6 +1099,7 @@
   // ── Public API for devdash-objects.js ────────────────────────────────────────
   window.devdash = {
     openHook:     (hookName)  => loadContent('hooks/' + hookName),
+    getAllProps:  () => Object.values(propsMap),
     openProperty: (propName)  => { const p = propsMap[propName]; if (p) loadProperty(p); },
     getPropsForCategories: (cats) =>
       Object.values(propsMap).filter(p => (p.type || []).some(t => cats.includes(t))),
