@@ -293,7 +293,8 @@
 
     filtered = allFiles.filter(f =>
       f.name.toLowerCase().includes(q) ||
-      f.section.toLowerCase().includes(q)
+      f.section.toLowerCase().includes(q) ||
+      (f.keywords || '').toLowerCase().includes(q)
     );
     focusIdx = filtered.length > 0 ? 0 : -1;
 
@@ -421,7 +422,7 @@
   // ── Deep linking ────────────────────────────────────────────────────────────
   function processDeepLink() {
     const p = new URLSearchParams(location.search).get('p');
-    if (p && !p.startsWith('objtype/')) loadContent(p);
+    if (p && !p.startsWith('objtype/') && !/^skills?(\/|$)/.test(p)) loadContent(p);
   }
 
   function setDeepLink(path) {
@@ -691,6 +692,12 @@
     // Route property relation tree
     if (path === 'proptree' || path.startsWith('proptree/')) {
       window.devdashProptree?.show(path.slice(9) || undefined);
+      return;
+    }
+
+    // Route skills (module registers itself once skills.json is loaded)
+    if (/^skills?(\/|$)/.test(path)) {
+      window.devdashSkills?.show(path);
       return;
     }
 
@@ -1118,7 +1125,8 @@
       const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
       if (q) {
         filtered = allFiles.filter(f =>
-          f.name.toLowerCase().includes(q) || f.section.toLowerCase().includes(q)
+          f.name.toLowerCase().includes(q) || f.section.toLowerCase().includes(q) ||
+          (f.keywords || '').toLowerCase().includes(q)
         );
         renderFilterList();
       } else {

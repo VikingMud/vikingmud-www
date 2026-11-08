@@ -1204,6 +1204,12 @@ body.page-devdash .nav{flex-shrink:0}
 .prop-ref{font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:var(--surface);color:var(--accent);cursor:pointer}
 .prop-ref:hover{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 8%,transparent)}
 .prop-ref-unknown{font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);color:var(--ink-3)}
+.skill-filter{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.skill-filter-input,.skill-filter-guild{padding:5px 8px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--term-fg);font:inherit;font-size:12px}
+.skill-filter-input{flex:1;min-width:0}
+.skill-filter-count{font-size:11px;color:var(--ink-3);white-space:nowrap}
+.skill-id{margin-left:8px;font-weight:400;color:var(--ink-3)}
+.skill-back{margin-top:14px}
 .prop-desc{margin:14px 0 0;font-family:var(--mono);font-size:12px;line-height:1.6;white-space:pre-wrap;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
 .mud-link{white-space:normal;display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px}
 .mud-link-label{color:var(--ink-3);flex-shrink:0}
