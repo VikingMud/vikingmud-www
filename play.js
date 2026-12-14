@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var MUD_WSS = 'wss://connect.vikingmud.org:2002';
+  var MUD_WSS = 'wss://connect.vikingmud.org:2003';
 
   // Cached safe column count — set by measureSafeCols() after each fit.
   // Conservative default until the first measurement runs.
